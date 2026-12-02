@@ -1,0 +1,47 @@
+/* Movimento (exemplo): elementos surgem suavemente ao rolar a página.
+   Só age quando o JavaScript liga a classe .mv no <html>; sem JS, tudo aparece normal. */
+.mv .mv-up,.mv .mv-left,.mv .mv-right,.mv .mv-fade{opacity:0;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.mv .mv-up{transform:translateY(24px)}
+.mv .mv-left{transform:translateX(-48px)}
+.mv .mv-right{transform:translateX(48px)}
+.mv .mv-in{opacity:1!important;transform:none!important}
+/* primeira tela: texto entra em sequência e a fachada sobe logo ao abrir */
+.mv .hero .eyebrow,.mv .hero h1,.mv .hero .lead,.mv .hero .btn-row{animation:mvUp .6s cubic-bezier(.2,.7,.2,1) both}
+.mv .hero h1{animation-delay:.07s}.mv .hero .lead{animation-delay:.14s}.mv .hero .btn-row{animation-delay:.2s}
+.mv .hero-img img{animation:mvRise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mvUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes mvRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* fotos "parecendo vídeo": aproximação lenta e contínua, como câmera em movimento (efeito Ken Burns).
+   Roda só quando a foto está na tela. As fachadas da primeira tela não entram, para nunca cortar a torre. */
+.prow figure{overflow:visible}
+/* moldura própria da foto: o movimento fica dentro dela e nunca passa por cima da legenda */
+.mv-clip{overflow:hidden;display:block;line-height:0}
+.mv-clip img{display:block;width:100%}
+.mv .mv-kb img{animation:mvKb 14s ease-in-out infinite alternate;animation-play-state:paused;transform-origin:50% 50%;will-change:transform}
+.mv .mv-kb:nth-child(2n) img{animation-name:mvKb2;animation-duration:16s}
+.mv .mv-kb:nth-child(3n) img{animation-name:mvKb3;animation-duration:15s}
+
+.mv .mv-kb.mv-play img{animation-play-state:running}
+@keyframes mvKb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2.5%,-1.5%)}}
+@keyframes mvKb2{from{transform:scale(1.14) translate(2.5%,0)}to{transform:scale(1.02)}}
+@keyframes mvKb3{from{transform:scale(1.02)}to{transform:scale(1.12) translate(2%,1.8%)}}
+/* torres e fachadas (fotos em pé): movimento sem zoom, para nunca cortar a torre: faixa de luz que atravessa a foto devagar */
+.mv-glow .mv-clip{position:relative}
+.mv-glow .mv-clip::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);transform:translateX(-110%);animation:mvGlow 9s ease-in-out infinite;animation-play-state:paused}
+.mv-glow.mv-play .mv-clip::after{animation-play-state:running}
+@keyframes mvGlow{0%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}
+.mv .mv-breathe{animation:mvBreathe 9s ease-in-out infinite alternate}
+@keyframes mvBreathe{from{filter:brightness(.97) saturate(.96)}to{filter:brightness(1.07) saturate(1.08)}}
+/* fachadas e torres em foto larga (com céu em volta): aproximação suave a partir da base, no máximo 8%, sem cortar a torre */
+.mv .mv-kb.mv-kbt img{animation-name:mvKbT!important;animation-duration:16s!important;transform-origin:50% 100%}
+@keyframes mvKbT{from{transform:scale(1)}to{transform:scale(1.08)}}
+/* fachada inteira da torre única: aproxima a partir da base sem sair da moldura (o recorte acompanha o zoom) */
+.mv .mv-zoomf{transform-origin:50% 100%;animation:mvZoomF 16s ease-in-out infinite alternate;animation-play-state:paused}
+.mv .mv-play .mv-zoomf,.mv figure.mv-play .mv-zoomf{animation-play-state:running}
+@keyframes mvZoomF{from{transform:scale(1);clip-path:inset(0 0 0 0 round 8px)}to{transform:scale(1.08);clip-path:inset(7.4% 3.7% 0 3.7% round 7.4px)}}
+/* botões: brilho que atravessa ao passar o mouse */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .6s ease}
+@media(hover:hover){.btn:hover::after{left:120%}}
+/* quem pediu menos movimento no aparelho não vê animação */
+@media(prefers-reduced-motion:reduce){.mv .mv-up,.mv .mv-left,.mv .mv-right,.mv .mv-fade{opacity:1;transform:none;transition:none}.mv .hero *,.mv .mv-kb img,.mv-glow .mv-clip::after,.mv .mv-breathe,.mv .mv-zoomf{animation:none!important}}
