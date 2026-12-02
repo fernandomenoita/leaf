@@ -18,7 +18,7 @@ var EMP=[
  ['Le Jardin Cyrela by Yoo','Pinheiros','Rua Cristiano Viana, 140 · apartamentos de 212 a 213,50 m²','https://lejardin.fernandomenoita.com'],
  ['Portrait Parque do Ibirapuera by Cyrela','Paraíso','Rua do Livramento, 18 · apartamentos de 232,50 a 355,50 m²','https://portrait.fernandomenoita.com'],
  ['Ayya Jardins','Jardins','Alameda Franca, 1.557 · apartamentos de 288 e 295 m² e cobertura de 484 m²','https://ayya.fernandomenoita.com'],
- ['Leaf Loefgren','Vila Mariana','Rua Loefgren, 2.270 · apartamentos de 125 e 165 m², pronto para morar','https://leaf.fernandomenoita.com'],
+ ['Leaf Loefgren','Vila Clementino','Rua Loefgren, 2.270 · apartamentos de 125 e 165 m², pronto para morar','https://leaf.fernandomenoita.com'],
  ['Heritage Riviera','Porto Feliz','Estrada PFZ, 050 · interior de São Paulo','https://heritageriviera.fernandomenoita.com'],
  ['Escape Brooklin','Brooklin','Rua Flórida, 675','https://escapebrooklin.fernandomenoita.com'],
  ['Casa Ibirapuera Apartments','Vila Clementino','Torre 3 · studios e apartamentos de 27,5 a 89 m²','https://casaibirapuera-apartments.fernandomenoita.com'],

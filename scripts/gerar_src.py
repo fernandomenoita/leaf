@@ -13,11 +13,11 @@ FULL='Leaf Loefgren'
 DOM='leaf.fernandomenoita.com'
 WA='{{WA}}'
 s=s.replace('ayya.fernandomenoita.com',DOM)
-s=re.sub(r'<title>.*?</title>',f'<title>{FULL} | SKR e Cyrela | Apartamentos de 125 e 165 m² | Vila Mariana | MENOITA</title>',s,count=1,flags=re.S)
+s=re.sub(r'<title>.*?</title>',f'<title>{FULL} | SKR e Cyrela | Apartamentos de 125 e 165 m² | Vila Clementino | MENOITA</title>',s,count=1,flags=re.S)
 s=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{FULL}, da SKR em parceria com a Cyrela, na Rua Loefgren, 2.270, entre a Vila Mariana e a Vila Clementino: torre única com 4 apartamentos por andar, 64 unidades de 125 e 165 m² e coberturas duplex de 217 e 222 m², 2 vagas. Arquitetura Perkins&amp;Will, interiores Todos Arquitetura e paisagismo Rodrigo Oliveira. Pronto para morar. Fale com o corretor MENOITA.">',s,count=1)
-s=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{FULL} | Pronto para morar na Vila Mariana | SKR e Cyrela">',s,count=1)
+s=re.sub(r'<meta property="og:title" content="[^"]*">',f'<meta property="og:title" content="{FULL} | Pronto para morar na Vila Clementino | SKR e Cyrela">',s,count=1)
 s=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="Torre única na Rua Loefgren com apartamentos de 125 e 165 m², arquitetura Perkins&amp;Will, interiores Todos Arquitetura e paisagismo Rodrigo Oliveira. Pronto para morar. Atendimento exclusivo MENOITA.">',s,count=1)
-s=re.sub(r'<script type="application/ld\+json">.*?</script>',f'<script type="application/ld+json">\n{{"@context":"https://schema.org","@type":"Residence","name":"{FULL}","address":{{"@type":"PostalAddress","streetAddress":"Rua Loefgren, 2.270 – Vila Mariana","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},"description":"Torre única com 4 apartamentos por andar e 64 unidades: apartamentos de 125 e 165 m² e 2 coberturas duplex de 217 e 222 m². Lazer elevado no 7º andar com piscina de raia de 25 m. Pronto para morar. SKR em parceria com a Cyrela.","url":"https://{DOM}/"}}\n</script>',s,count=1,flags=re.S)
+s=re.sub(r'<script type="application/ld\+json">.*?</script>',f'<script type="application/ld+json">\n{{"@context":"https://schema.org","@type":"Residence","name":"{FULL}","address":{{"@type":"PostalAddress","streetAddress":"Rua Loefgren, 2.270 – Vila Clementino","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},"description":"Torre única com 4 apartamentos por andar e 64 unidades: apartamentos de 125 e 165 m² e 2 coberturas duplex de 217 e 222 m². Lazer elevado no 7º andar com piscina de raia de 25 m. Pronto para morar. SKR em parceria com a Cyrela.","url":"https://{DOM}/"}}\n</script>',s,count=1,flags=re.S)
 s=s.replace('assets/img/sm-vista.webp','assets/img/sm-acesso.webp')
 # mapa atual (25 itens) vindo da página The Palace
 P=open('/home/claude/palaceoasis/scripts/index.src.html',encoding='utf-8').read()
@@ -27,16 +27,16 @@ s=s[:i]+P[pi:pj]+s[j:]
 _i=s.index('<section id="empreendimentos"');_j=s.index('</section>',_i)+10
 s=s[:_i].replace('Ayya Jardins',NM)+s[_i:_j]+s[_j:].replace('Ayya Jardins',NM)
 # ---------- hero
-s=s.replace('<span class="eyebrow">Cyrela e SKR apresentam · Jardins, São Paulo</span>','<span class="eyebrow">SKR e Cyrela apresentam · Vila Mariana, São Paulo</span>')
+s=s.replace('<span class="eyebrow">Cyrela e SKR apresentam · Jardins, São Paulo</span>','<span class="eyebrow">SKR e Cyrela apresentam · Vila Clementino, São Paulo</span>')
 i=s.index('<h1>');j=s.index('</p>',s.index('<p class="lead">',i))+4
 s=s[:i]+f'<h1>{FULL}: apartamentos de 125&nbsp;e&nbsp;165&nbsp;m², prontos para morar</h1>\n    <p class="lead">Na Rua Loefgren, 2.270, entre a Vila Mariana e a Vila Clementino, torre única com 4 apartamentos por andar<span class="lead-dot">.</span><span class="lead-x">, com arquitetura de Perkins&amp;Will, interiores de Todos Arquitetura e paisagismo de Rodrigo Oliveira. Vencedor do <strong>Urban Design &amp; Architecture Design Awards 2022</strong>.</span></p>'+s[j:]
-s=s.replace('Olá, Menoita! Tenho interesse no '+NM+', nos Jardins.','Olá, Menoita! Tenho interesse no '+NM+', na Vila Mariana.')
+s=s.replace('Olá, Menoita! Tenho interesse no '+NM+', nos Jardins.','Olá, Menoita! Tenho interesse no '+NM+', na Vila Clementino.')
 # ---------- destaques (tarja preta: Entrega sempre no último item)
 i,j=sec(s,'<div class="highlights">','</div>\n  </div>\n</section>')
 s=s[:i]+'''<div class="highlights">
       <div><b>125 e 165 m²</b><span><i>Até 3 suítes · 2 vagas</i><i>Coberturas duplex de 217 e 222 m²</i></span></div>
       <div><b>4 por andar</b><span><i>Torre única</i><i>64 apartamentos</i></span></div>
-      <div><b>Vila Mariana</b><span><i>Rua Loefgren, 2.270</i><i>A 350 m do metrô</i></span></div>
+      <div><b>Vila Clementino</b><span><i>Rua Loefgren, 2.270</i><i>A 350 m do metrô</i></span></div>
       <div><b>Entrega</b><span><i>Pronto para morar</i></span></div>
     </div>
   </div>
@@ -51,7 +51,7 @@ s=rep(s,'<section class="voo"',f'''<section class="voo" id="voo" aria-label="Voo
         <figure class="voo-l"><img loading="lazy" src="assets/img/piscina.webp" width="2400" height="1144" alt="Perspectiva ilustrada da piscina com raia do {NM} no 7º andar"></figure>
         <figure class="voo-l"><img loading="lazy" src="assets/img/lobby.webp" width="2400" height="1596" alt="Perspectiva ilustrada do lobby do {NM}"></figure>
         <div class="voo-cap">
-          <div class="voo-t"><span class="eyebrow">Rua Loefgren, 2.270 · Vila Mariana</span><h2>Torre única com 4&nbsp;apartamentos por andar</h2></div>
+          <div class="voo-t"><span class="eyebrow">Rua Loefgren, 2.270 · Vila Clementino</span><h2>Torre única com 4&nbsp;apartamentos por andar</h2></div>
           <div class="voo-t"><span class="eyebrow">125 e 165&nbsp;m²</span><h2>Living integrado à varanda gourmet</h2></div>
           <div class="voo-t"><span class="eyebrow">7º andar · lazer elevado</span><h2>Piscina com raia de 25&nbsp;m e deck molhado</h2></div>
           <div class="voo-t"><span class="eyebrow">Interiores Todos Arquitetura</span><h2>Madeiras, pedras e vidros em uma natureza tropical</h2></div>
@@ -82,13 +82,13 @@ s=rep(s,'<section id="projeto">',f'''<section id="projeto">
     <div class="proj-grid">
       <div class="proj-txt">
       <span class="eyebrow">O projeto</span>
-      <h2>Um organismo vivo para morar na Vila Mariana</h2>
+      <h2>Um organismo vivo para morar na Vila Clementino</h2>
     <p class="lead">Torre única na <strong>Rua Loefgren, 2.270</strong>, entre a Vila Mariana e a Vila Clementino, com <strong>4 apartamentos por andar</strong> e <strong>64 unidades</strong>, cada uma com <strong>hall privativo</strong>. A arquitetura distribui os apartamentos ao redor das laterais do terreno, cada um com uma vista particular.</p>
     <p class="lead">Apartamentos de <strong>125 e 165 m²</strong>, com 2 vagas, e <strong>coberturas duplex de 217 e 222 m²</strong>. Arquitetura de <strong>Perkins&amp;Will</strong>, interiores de <strong>Todos Arquitetura</strong> e paisagismo de <strong>Rodrigo Oliveira</strong>.</p>
     <div class="ficha">
       <h3>Ficha técnica</h3>
       <dl>
-        <dt>Endereço</dt><dd>Rua Loefgren, 2.270 – Vila Mariana</dd>
+        <dt>Endereço</dt><dd>Rua Loefgren, 2.270 – Vila Clementino</dd>
         <dt>Torre</dt><dd>Torre única · 16 pavimentos · terreno de 2.277,34 m²</dd>
         <dt>Unidades</dt><dd><strong>64</strong> apartamentos</dd>
         <dt>Por andar</dt><dd><strong>4 apartamentos</strong>, com hall privativo</dd>
@@ -196,8 +196,8 @@ s=rep(s,'<section id="lazer">',f'''<section id="lazer">
 s=rep(s,'<section id="localizacao">',f'''<section id="localizacao">
   <div class="wrap">
     <span class="eyebrow">Localização</span>
-    <h2 class="h-case">Na Rua Loefgren, na Vila Mariana</h2>
-    <p class="lead">Entre o melhor da <strong>Vila Mariana</strong> e da <strong>Vila Clementino</strong>, a apenas <strong>350 m do metrô</strong>, em um bolsão verde entre ruas residenciais. Do empreendimento se vê o <strong>Parque do Ibirapuera</strong>.</p>
+    <h2 class="h-case">Na Rua Loefgren, na Vila Clementino</h2>
+    <p class="lead">Entre o melhor da <strong>Vila Clementino</strong> e da <strong>Vila Clementino</strong>, a apenas <strong>350 m do metrô</strong>, em um bolsão verde entre ruas residenciais. Do empreendimento se vê o <strong>Parque do Ibirapuera</strong>.</p>
     <div class="loc-cols">
       <div>
         <h3 class="eyebrow">Na vizinhança</h3>
@@ -221,9 +221,9 @@ s=rep(s,'<section id="localizacao">',f'''<section id="localizacao">
         </ul>
       </div>
     </div>
-    <p><strong>{FULL}:</strong> Rua Loefgren, 2.270 – Vila Mariana, São Paulo. Para conhecer o apartamento, <strong>agende a visita com o Menoita</strong> pelo WhatsApp.</p>
+    <p><strong>{FULL}:</strong> Rua Loefgren, 2.270 – Vila Clementino, São Paulo. Para conhecer o apartamento, <strong>agende a visita com o Menoita</strong> pelo WhatsApp.</p>
     <p class="disclaimer">Distâncias aproximadas conforme o book do empreendimento.</p>
-    <iframe class="map" loading="lazy" title="Localização do {FULL}: Rua Loefgren, 2.270, Vila Mariana" src="https://www.google.com/maps?q=Rua+Loefgren,+2270,+S%C3%A3o+Paulo&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe class="map" loading="lazy" title="Localização do {FULL}: Rua Loefgren, 2.270, Vila Clementino" src="https://www.google.com/maps?q=Rua+Loefgren,+2270,+S%C3%A3o+Paulo&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="sec-cta"><a class="btn" data-wa="localizacao" data-msg="Olá, Menoita! Quero agendar uma visita para conhecer o {FULL}.">{WA}Falar com o Menoita</a></div>
   </div>
 </section>''')
@@ -266,7 +266,7 @@ faq='''<div style="margin-top:30px">
     '''
 s=s[:i]+faq+s[j:]
 i=s.index('<p class="legal"');j=s.index('</p>',i)+4
-s=s[:i]+'<p class="legal" style="margin-top:40px">'+FULL+'. Realização e construção SKR. Incorporadora responsável: SK Loefgreen Empreendimentos Imobiliários Ltda. Projeto arquitetônico: Perkins&amp;Will. Projeto de interiores: Todos Arquitetura. Projeto paisagístico: Rodrigo Oliveira. O empreendimento está localizado na Rua Loefgren, 2.270 – Vila Mariana – São Paulo – SP. As perspectivas e plantas são meramente ilustrativas e possuem sugestão de decoração. Móveis, objetos, equipamentos, louças, metais e revestimentos são sugestões e não fazem parte do contrato; os acabamentos entregues constam do memorial descritivo. Vegetação representada com porte adulto. Página mantida por MENOITA – Menoita Negócios Imobiliários Ltda. (CRECI/SP 53961-J). Corretor responsável: Fernando Menoita (CRECI/SP 299784-F). <a href="privacidade.html">Política de privacidade</a></p>'+s[j:]
+s=s[:i]+'<p class="legal" style="margin-top:40px">'+FULL+'. Realização e construção SKR. Incorporadora responsável: SK Loefgreen Empreendimentos Imobiliários Ltda. Projeto arquitetônico: Perkins&amp;Will. Projeto de interiores: Todos Arquitetura. Projeto paisagístico: Rodrigo Oliveira. O empreendimento está localizado na Rua Loefgren, 2.270 – Vila Clementino – São Paulo – SP. As perspectivas e plantas são meramente ilustrativas e possuem sugestão de decoração. Móveis, objetos, equipamentos, louças, metais e revestimentos são sugestões e não fazem parte do contrato; os acabamentos entregues constam do memorial descritivo. Vegetação representada com porte adulto. Página mantida por MENOITA – Menoita Negócios Imobiliários Ltda. (CRECI/SP 53961-J). Corretor responsável: Fernando Menoita (CRECI/SP 299784-F). <a href="privacidade.html">Política de privacidade</a></p>'+s[j:]
 # ---------- CTA, rodapé (logo do projeto)
 s=s.replace('<p class="cta-neg">Negocie direto com a Cyrela e a SKR</p>','<p class="cta-neg">Negocie direto com a SKR e a Cyrela</p>')
 s=s.replace('<img class="lg-cyrela" src="assets/logos/cyrela-2.png" alt="Cyrela" loading="lazy">','<img class="lg-cyrela" src="assets/logos/cyrela-2.png" alt="Cyrela" loading="lazy">\n      <img class="lg-skr" src="assets/logos/skr.png" alt="SKR" loading="lazy">\n      <img class="lg-escape" src="assets/logos/leaf.png" alt="'+FULL+'" loading="lazy">',1)
