@@ -268,7 +268,7 @@ s=s[:i]+faq+s[j:]
 i=s.index('<p class="legal"');j=s.index('</p>',i)+4
 s=s[:i]+'<p class="legal" style="margin-top:40px">'+FULL+'. Realização e construção SKR. Incorporadora responsável: SK Loefgreen Empreendimentos Imobiliários Ltda. Projeto arquitetônico: Perkins&amp;Will. Projeto de interiores: Todos Arquitetura. Projeto paisagístico: Rodrigo Oliveira. O empreendimento está localizado na Rua Loefgren, 2.270 – Vila Clementino – São Paulo – SP. As perspectivas e plantas são meramente ilustrativas e possuem sugestão de decoração. Móveis, objetos, equipamentos, louças, metais e revestimentos são sugestões e não fazem parte do contrato; os acabamentos entregues constam do memorial descritivo. Vegetação representada com porte adulto. Página mantida por MENOITA – Menoita Negócios Imobiliários Ltda. (CRECI/SP 53961-J). Corretor responsável: Fernando Menoita (CRECI/SP 299784-F). <a href="privacidade.html">Política de privacidade</a></p>'+s[j:]
 # ---------- CTA, rodapé (logo do projeto)
-s=s.replace('<p class="cta-neg">Negocie direto com a Cyrela e a SKR</p>','<p class="cta-neg">Negocie direto com a SKR e a Cyrela</p>')
+s=s.replace('<p class="cta-neg">Negocie direto com a Cyrela</p>','<p class="cta-neg">Negocie direto com a Cyrela</p>')
 s=s.replace('<img class="lg-cyrela" src="assets/logos/cyrela-2.png" alt="Cyrela" loading="lazy">','<img class="lg-cyrela" src="assets/logos/cyrela-2.png" alt="Cyrela" loading="lazy">\n      <img class="lg-skr" src="assets/logos/skr.png" alt="SKR" loading="lazy">\n      <img class="lg-escape" src="assets/logos/leaf.png" alt="'+FULL+'" loading="lazy">',1)
 assert 'leaf.png' in s
 _i=s.index('<section id="empreendimentos"');_j=s.index('</section>',_i)+10
