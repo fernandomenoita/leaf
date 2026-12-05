@@ -1,0 +1,85 @@
+/* Padrão do portal MENOITA (ficha do Leaf Loefgren): Muller nos títulos, Gotham nos textos, sem Bold;
+   preto, cinza #6C6D70 e branco; tudo arredondado. Carregado depois do site.css. */
+@font-face{font-family:"Muller";src:url("fonts/muller-light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Muller";src:url("fonts/muller-medium.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Gotham";src:url("fonts/gotham-light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Gotham";src:url("fonts/gotham-medium.woff2") format("woff2");font-weight:400 500;font-display:swap}
+/* sem Bold: qualquer peso 600+ que sobrar do CSS antigo usa o arquivo Medium */
+@font-face{font-family:"Gotham";src:url("fonts/gotham-medium.woff2") format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Gotham";src:url("fonts/gotham-medium.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Muller";src:url("fonts/muller-medium.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Muller";src:url("fonts/muller-medium.woff2") format("woff2");font-weight:600 900;font-display:swap}
+:root{--grey:#6C6D70;--campo:#F4F4F4;--borda:#E4E4E6;--r:16px;--rb:10px}
+html{font-synthesis:none}
+body,p,li,dd,td,input,textarea,select{font-family:"Gotham",Arial,sans-serif;font-weight:300}
+h1,h2,h3,h4,.h-case,#faq summary,.chip,.tab{font-family:"Muller",Arial,sans-serif}
+h1{font-weight:500;letter-spacing:0}
+h2{font-weight:300;letter-spacing:0}
+h3,h4,#faq summary{font-weight:500}
+b,strong,th,.highlights b,.num-i b,.cred-num dt{font-weight:500}
+.btn,button,.chip,.tab,nav a,.eyebrow,dt,label,.caption,figcaption{font-weight:500}
+p strong,li strong,dd strong{color:inherit}
+.lead,.lead strong{font-weight:300}.lead strong{font-weight:500}
+/* nunca Bold */
+[style*="font-weight:700"],[style*="font-weight: 700"]{font-weight:500!important}
+.voo-t h2,.hero h1{font-weight:500}
+/* tudo arredondado */
+figure,figure img,img,.proj-fach,.prow figure,.planta-img,.map,iframe.map,video,.hero-video,.hl-band,.highlights,#lazer,.cred-sec,.cta-final,footer,.voo-l,.fuse-f{border-radius:var(--r)}
+.btn,.chip,.tab,#faq details,input,select,textarea,.lb-nav{border-radius:var(--rb)}
+/* quadros brancos com campos cinza (ficha técnica, diferenciais, características) */
+.ficha{border:1px solid var(--borda);border-radius:var(--r);padding:28px;background:#fff}
+.ficha h3{font-family:"Muller",Arial,sans-serif;font-weight:500;font-size:1.1rem;margin-bottom:18px}
+.ficha dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;font-size:.95rem}
+.ficha dl dt,.ficha dl dd{margin:0}
+.ficha dl>dt{display:none}
+.ficha dd{background:var(--campo);border-radius:var(--rb);padding:12px 14px;color:#141414;font-weight:300}
+.ficha dd::before{content:attr(data-k);display:block;font:500 .8rem/1.3 "Gotham",Arial,sans-serif;color:var(--grey);margin-bottom:4px}
+#ficha-tecnica .ficha+.ficha,#ficha-completa .ficha h3+dl{margin-top:0}
+#ficha-completa .ficha h3{margin-top:0}
+#ficha-completa .ficha h3~h3{margin-top:30px!important}
+#ficha-tecnica .link{font-weight:500}
+.grid3{gap:20px;background:none;border:0}
+.grid3>div{border:1px solid var(--borda);border-radius:var(--r);background:#fff;padding:26px}
+.grid3 h3{font-family:"Muller",Arial,sans-serif;font-weight:500;font-size:1rem}
+.grid3 p{font-size:.92rem;color:#141414;background:var(--campo);border-radius:var(--rb);padding:12px 14px;margin-top:10px}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:30px 0 8px}
+.q-box{border:1px solid var(--borda);border-radius:var(--r);padding:18px;background:#fff}
+.q-box h4{font:500 1rem/1.3 "Muller",Arial,sans-serif;margin:0 0 12px}
+.q-f{background:var(--campo);border-radius:var(--rb);padding:10px 12px;margin-top:8px;font-size:.92rem}
+.q-f span{display:block;font:500 .78rem/1.3 "Gotham",Arial,sans-serif;color:var(--grey);margin-bottom:3px}
+/* plantas: mosaico como as perspectivas, em quadro escuro */
+.pl-mosaic{background:#000;border-radius:var(--r);padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:14px}
+.pl-mosaic button{all:unset;cursor:pointer;background:#fff;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1.45;display:flex;align-items:center;justify-content:center}
+.pl-mosaic button:first-child{grid-row:1/3;aspect-ratio:auto}
+.pl-mosaic img{width:100%;height:100%;object-fit:contain;border-radius:0}
+.pl-mosaic em{position:absolute;left:8px;bottom:8px;font:500 .72rem/1.2 "Gotham",Arial,sans-serif;font-style:normal;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:5px 10px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-mosaic button[aria-current="true"]{outline:2px solid #fff;outline-offset:-2px}
+.pl-all{margin-top:12px}
+@media(max-width:700px){.pl-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}.pl-mosaic button:first-child{grid-column:1/3;grid-row:auto;aspect-ratio:1.45}}
+/* atalhos que acompanham a rolagem */
+.pj{position:sticky;top:var(--pj-top,96px);z-index:40;margin:0 auto;max-width:1560px;padding:0 80px;pointer-events:none}
+.pj-in{pointer-events:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:#fff;border:1px solid var(--borda);border-radius:var(--r);padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.pj-in::-webkit-scrollbar{display:none}
+.pj a{flex:0 0 auto;font:500 .8rem/1 "Gotham",Arial,sans-serif;color:#141414;text-decoration:none;padding:10px 14px;border-radius:var(--rb);transition:background .2s,transform .2s,color .2s}
+.pj a:hover{background:var(--campo);transform:translateY(-1px)}
+.pj a[aria-current="true"]{background:#000;color:#fff}
+@media(max-width:1100px){.pj{padding:0 24px}}
+@media(max-width:700px){.pj{padding:0 5.5vw}.pj a{padding:9px 12px;font-size:.76rem}}
+/* estilo de vida */
+.ev{margin:40px 0 30px}
+.ev-h{font:300 1.6rem/1.2 "Muller",Arial,sans-serif;margin-bottom:16px}
+.ev-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ev-tab{font:500 .82rem/1 "Gotham",Arial,sans-serif;border:1px solid var(--borda);background:#fff;color:#141414;border-radius:999px;padding:11px 18px;cursor:pointer;transition:background .2s,transform .2s}
+.ev-tab:hover{transform:translateY(-2px);background:var(--campo)}
+.ev-tab[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+.ev-pan{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.ev-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--borda);border-radius:var(--r);padding:20px;background:#fff;color:#141414;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.ev-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08);background:#fafafa}
+.ev-card b{font:500 1rem/1.3 "Muller",Arial,sans-serif}
+.ev-card span{font-size:.9rem;color:#141414}
+.ev-card i{font-style:normal;font:500 .78rem/1 "Gotham",Arial,sans-serif;color:var(--grey);margin-top:auto}
+@media(prefers-reduced-motion:reduce){.pj a,.ev-tab,.ev-card{transition:none}.pj a:hover,.ev-tab:hover,.ev-card:hover{transform:none}}
+.ev-pan[hidden]{display:none}
+.ev-h{text-transform:none;letter-spacing:0}
+.pj{transition:opacity .25s,visibility .25s}
+.pj.pj-off{opacity:0;visibility:hidden}

@@ -19,10 +19,12 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/muller_bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/img/sm-acesso.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=300">
+<link rel="stylesheet" href="assets/site.css?v=301">
 <link rel="stylesheet" href="assets/animada-enxuta.css?v=3">
+<link rel="stylesheet" href="assets/padrao.css?v=2">
+<link rel="preload" href="assets/fonts/muller-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/gotham-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/movimento.css?v=11">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17843701748"></script>
 <script>
@@ -56,6 +58,9 @@ gtag('js',new Date());gtag('config','AW-17843701748');
   </div>
 </header>
 
+<nav class="pj" aria-label="Atalhos do empreendimento"><div class="pj-in">
+  <a href="#projeto" data-s="projeto">Descrição</a><a href="#galeria" data-s="galeria">Perspectivas</a><a href="#plantas" data-s="plantas">Plantas</a><a href="#diferenciais" data-s="diferenciais">Diferenciais</a><a href="#lazer" data-s="lazer">Lazer</a><a href="#ficha-tecnica" data-s="ficha-tecnica">Ficha técnica</a><a href="#localizacao" data-s="localizacao">Estilo de vida</a><a href="#credibilidade" data-s="credibilidade">Quem assina</a><a href="#faq" data-s="faq">Perguntas</a>
+</div></nav>
 <main id="topo">
 
 <section class="hero hero-video" aria-label="Leaf Loefgren">
@@ -126,21 +131,8 @@ gtag('js',new Date());gtag('config','AW-17843701748');
       <h2>Um organismo vivo para morar na Vila Clementino</h2>
     <p class="lead">Torre única na <strong>Rua Loefgren, 2.270</strong>, entre a Vila Mariana e a Vila Clementino, com <strong>4 apartamentos por andar</strong> e <strong>64 unidades</strong>, cada uma com <strong>hall privativo</strong>. A arquitetura distribui os apartamentos ao redor das laterais do terreno, cada um com uma vista particular.</p>
     <p class="lead">Apartamentos de <strong>125 e 165 m²</strong>, com 2 vagas, e <strong>coberturas duplex de 217 e 222 m²</strong>. Arquitetura de <strong>Perkins&amp;Will</strong>, interiores de <strong>Todos Arquitetura</strong> e paisagismo de <strong>Rodrigo Oliveira</strong>.</p>
-    <div class="ficha">
-      <h3>Ficha técnica</h3>
-      <dl>
-        <dt>Endereço</dt><dd>Rua Loefgren, 2.270 – Vila Clementino</dd>
-        <dt>Torre</dt><dd>Torre única · 16 pavimentos · terreno de 2.277,34 m²</dd>
-        <dt>Unidades</dt><dd><strong>64</strong> apartamentos</dd>
-        <dt>Por andar</dt><dd><strong>4 apartamentos</strong>, com hall privativo</dd>
-        <dt>Metragens</dt><dd><strong>125 m²</strong> (finais 3 e 4) e <strong>165 m²</strong> (finais 1 e 2) · coberturas duplex de <strong>217 e 222 m²</strong></dd>
-        <dt>Vagas</dt><dd>2 vagas demarcadas por apartamento</dd>
-        <dt>Lazer</dt><dd>Térreo com lobby, coworking e fitness indoor e outdoor · lazer elevado no 7º andar com piscina de raia de 25 m</dd>
-        <dt>Entrega</dt><dd><strong>Pronto para morar</strong></dd>
-      </dl>
-    </div>
-    <p style="margin-top:28px"><button class="link" id="ver-ficha">Ver ficha técnica completa</button></p>
 
+    <div class="q-grid" id="caract" aria-label="Características"></div>
   <div class="sec-cta"><a class="btn" data-wa="projeto" data-msg="Olá, Menoita! Quero saber mais sobre o Leaf Loefgren: plantas, valores e disponibilidade."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Falar com o Menoita</a></div>
       </div>
       <figure class="proj-fach" data-full="assets/img/fachada.webp"><img loading="lazy" src="assets/img/sm-fachada.webp" width="910" height="1300" alt="Perspectiva ilustrada da fachada do Leaf Loefgren, torre inteira com jardins na fachada"><figcaption class="caption">Perspectiva ilustrada · Fachada · toque para ampliar</figcaption></figure>
@@ -156,36 +148,18 @@ gtag('js',new Date());gtag('config','AW-17843701748');
       <figure style="flex:1 1 0" data-full="assets/img/torre-noite.webp"><img loading="lazy" src="assets/img/sm-torre-noite.webp" style="aspect-ratio:0.7;object-fit:cover" alt="Perspectiva ilustrada da torre do Leaf Loefgren ao entardecer"><figcaption class="caption">Perspectiva ilustrada · Torre ao entardecer</figcaption></figure>
     </div>
 
-    <div id="ficha-completa" hidden style="margin-top:44px">
-      <div class="ficha">
-        <h3>Apartamentos</h3>
-        <dl>
-          <dt>165 m²</dt><dd>Finais 1 e 2 (165,98 e 165,71 m²) · 30 unidades · 3 suítes, ou 4 dormitórios com 2 suítes · 2 vagas · suíte principal com 6,33 m de armários</dd>
-          <dt>125 m²</dt><dd>Finais 3 e 4 (124,76 e 125,24 m²) · 32 unidades · 3 suítes, ou 2 suítes com sala de TV · 2 vagas · piso nivelado entre o living e o terraço</dd>
-          <dt>Coberturas duplex</dt><dd>222,25 m² (final 1) e 217,92 m² (final 2) · 1 unidade cada</dd>
-          <dt>Apartamento</dt><dd>Hall privativo · varanda gourmet · possibilidade de integração da cozinha com o estar e de ampliação da sala · portas do terraço social com 2,40 m de altura · terraço técnico para condensadora</dd>
-          <dt>Conforto</dt><dd>Ventilação natural em todos os banheiros das suítes · caixilharia com dimensões generosas · janelas com persianas de enrolar integradas e infraestrutura para automatização · água quente nas torneiras dos banheiros e da cozinha · tomadas USB nos dormitórios</dd>
-          <dt>Instalações</dt><dd>Medidores individualizados de água e gás entregues instalados</dd>
-        </dl>
-        <h3 style="margin-top:36px">Empreendimento</h3>
-        <dl>
-          <dt>Terreno</dt><dd>2.277,34 m²</dd>
-          <dt>Acessos</dt><dd>Pedestres pela Rua Francisco Aquarone, 77 · garagem pela Rua Loefgren, 2.270</dd>
-          <dt>Elevadores</dt><dd>4 sociais e 1 de serviço · gerador que atende todos os elevadores</dd>
-          <dt>Lazer no térreo</dt><dd>Lobby · lounge e coworking com Grab 'n' Go (minimercado) · fitness indoor com equipamentos de alta performance e fitness outdoor · pet place · espaço delivery com lockers inteligentes</dd>
-          <dt>Lazer no 7º andar</dt><dd>Piscina com raia de 25 m e deck molhado · solário · salão de festas gourmet · churrasqueira com varanda · brinquedoteca assinada por Erê Lab · espaço teens e open lounge · rooftop lounge</dd>
-          <dt>Serviços</dt><dd>Aplicativo exclusivo Apepê: lockers inteligentes, minimercado, reservas, avisos e contratação de serviços</dd>
-          <dt>Segurança</dt><dd>Controle de acesso digital · clausura de pedestres e de veículos · circuito fechado de TV nos acessos · central de controle e segurança</dd>
-          <dt>Sustentabilidade</dt><dd>Iluminação 100% LED · bacias dual flux · sensores de presença nos halls · água de reúso para limpeza e irrigação · coleta seletiva</dd>
-          <dt>Garagem</dt><dd>2 vagas demarcadas por apartamento · 2 carregadores de carro elétrico de uso comum · bicicletário</dd>
-          <dt>Arquitetura</dt><dd>Perkins&amp;Will</dd>
-          <dt>Interiores</dt><dd>Todos Arquitetura · Maurício Arruda, Fabio Mota e Lais Delbianco</dd>
-          <dt>Paisagismo</dt><dd>Rodrigo Oliveira</dd>
-        </dl>
-      </div>
-    </div>
   </div>
 </section>
+<section id="galeria">
+  <div class="wrap">
+    <span class="eyebrow">O apartamento</span>
+    <h2>Living integrado, com generosa entrada de luz natural</h2>
+    <p class="lead">Medidas generosas nas áreas sociais, <strong>cozinha integrada à churrasqueira</strong> e amplas áreas envidraçadas ao redor da sala, com interiores de Todos Arquitetura.</p>
+    <div class="gal-group" id="gal"></div>
+    <div class="sec-cta"><a class="btn" data-wa="galeria" data-msg="Olá, Menoita! Vi as imagens do Leaf Loefgren e quero mais informações."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Falar com o Menoita</a></div>
+  </div>
+</section>
+
 <section id="plantas">
   <div class="wrap">
     <span class="eyebrow">Plantas</span>
@@ -232,15 +206,6 @@ gtag('js',new Date());gtag('config','AW-17843701748');
   </div>
 </section>
 
-<section id="galeria">
-  <div class="wrap">
-    <span class="eyebrow">O apartamento</span>
-    <h2>Living integrado, com generosa entrada de luz natural</h2>
-    <p class="lead">Medidas generosas nas áreas sociais, <strong>cozinha integrada à churrasqueira</strong> e amplas áreas envidraçadas ao redor da sala, com interiores de Todos Arquitetura.</p>
-    <div class="gal-group" id="gal"></div>
-    <div class="sec-cta"><a class="btn" data-wa="galeria" data-msg="Olá, Menoita! Vi as imagens do Leaf Loefgren e quero mais informações."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Falar com o Menoita</a></div>
-  </div>
-</section>
 
 <section id="lazer">
   <div class="wrap">
@@ -250,6 +215,54 @@ gtag('js',new Date());gtag('config','AW-17843701748');
     <div id="lazer-g"></div>
     <p class="disclaimer">Áreas comuns entregues conforme o memorial descritivo. Vegetação representada com porte adulto. Perspectivas ilustradas.</p>
     <div class="sec-cta"><a class="btn" data-wa="lazer" data-msg="Olá, Menoita! Quero saber mais sobre o lazer do Leaf Loefgren."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Falar com o Menoita</a></div>
+  </div>
+</section>
+
+<section id="ficha-tecnica">
+  <div class="wrap">
+    <span class="eyebrow">Ficha técnica</span>
+    <div class="ficha">
+      <h3>Ficha técnica</h3>
+      <dl>
+        <dt>Endereço</dt><dd>Rua Loefgren, 2.270 – Vila Clementino</dd>
+        <dt>Torre</dt><dd>Torre única · 16 pavimentos · terreno de 2.277,34 m²</dd>
+        <dt>Unidades</dt><dd><strong>64</strong> apartamentos</dd>
+        <dt>Por andar</dt><dd><strong>4 apartamentos</strong>, com hall privativo</dd>
+        <dt>Metragens</dt><dd><strong>125 m²</strong> (finais 3 e 4) e <strong>165 m²</strong> (finais 1 e 2) · coberturas duplex de <strong>217 e 222 m²</strong></dd>
+        <dt>Vagas</dt><dd>2 vagas demarcadas por apartamento</dd>
+        <dt>Lazer</dt><dd>Térreo com lobby, coworking e fitness indoor e outdoor · lazer elevado no 7º andar com piscina de raia de 25 m</dd>
+        <dt>Entrega</dt><dd><strong>Pronto para morar</strong></dd>
+      </dl>
+    </div>
+    <p style="margin-top:28px"><button class="link" id="ver-ficha">Ver ficha técnica completa</button></p>
+    <div id="ficha-completa" hidden style="margin-top:44px">
+      <div class="ficha">
+        <h3>Apartamentos</h3>
+        <dl>
+          <dt>165 m²</dt><dd>Finais 1 e 2 (165,98 e 165,71 m²) · 30 unidades · 3 suítes, ou 4 dormitórios com 2 suítes · 2 vagas · suíte principal com 6,33 m de armários</dd>
+          <dt>125 m²</dt><dd>Finais 3 e 4 (124,76 e 125,24 m²) · 32 unidades · 3 suítes, ou 2 suítes com sala de TV · 2 vagas · piso nivelado entre o living e o terraço</dd>
+          <dt>Coberturas duplex</dt><dd>222,25 m² (final 1) e 217,92 m² (final 2) · 1 unidade cada</dd>
+          <dt>Apartamento</dt><dd>Hall privativo · varanda gourmet · possibilidade de integração da cozinha com o estar e de ampliação da sala · portas do terraço social com 2,40 m de altura · terraço técnico para condensadora</dd>
+          <dt>Conforto</dt><dd>Ventilação natural em todos os banheiros das suítes · caixilharia com dimensões generosas · janelas com persianas de enrolar integradas e infraestrutura para automatização · água quente nas torneiras dos banheiros e da cozinha · tomadas USB nos dormitórios</dd>
+          <dt>Instalações</dt><dd>Medidores individualizados de água e gás entregues instalados</dd>
+        </dl>
+        <h3 style="margin-top:36px">Empreendimento</h3>
+        <dl>
+          <dt>Terreno</dt><dd>2.277,34 m²</dd>
+          <dt>Acessos</dt><dd>Pedestres pela Rua Francisco Aquarone, 77 · garagem pela Rua Loefgren, 2.270</dd>
+          <dt>Elevadores</dt><dd>4 sociais e 1 de serviço · gerador que atende todos os elevadores</dd>
+          <dt>Lazer no térreo</dt><dd>Lobby · lounge e coworking com Grab 'n' Go (minimercado) · fitness indoor com equipamentos de alta performance e fitness outdoor · pet place · espaço delivery com lockers inteligentes</dd>
+          <dt>Lazer no 7º andar</dt><dd>Piscina com raia de 25 m e deck molhado · solário · salão de festas gourmet · churrasqueira com varanda · brinquedoteca assinada por Erê Lab · espaço teens e open lounge · rooftop lounge</dd>
+          <dt>Serviços</dt><dd>Aplicativo exclusivo Apepê: lockers inteligentes, minimercado, reservas, avisos e contratação de serviços</dd>
+          <dt>Segurança</dt><dd>Controle de acesso digital · clausura de pedestres e de veículos · circuito fechado de TV nos acessos · central de controle e segurança</dd>
+          <dt>Sustentabilidade</dt><dd>Iluminação 100% LED · bacias dual flux · sensores de presença nos halls · água de reúso para limpeza e irrigação · coleta seletiva</dd>
+          <dt>Garagem</dt><dd>2 vagas demarcadas por apartamento · 2 carregadores de carro elétrico de uso comum · bicicletário</dd>
+          <dt>Arquitetura</dt><dd>Perkins&amp;Will</dd>
+          <dt>Interiores</dt><dd>Todos Arquitetura · Maurício Arruda, Fabio Mota e Lais Delbianco</dd>
+          <dt>Paisagismo</dt><dd>Rodrigo Oliveira</dd>
+        </dl>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -283,6 +296,12 @@ gtag('js',new Date());gtag('config','AW-17843701748');
     </div>
     <p><strong>Leaf Loefgren:</strong> Rua Loefgren, 2.270 – Vila Clementino, São Paulo. Para conhecer o apartamento, <strong>agende a visita com o Menoita</strong> pelo WhatsApp.</p>
     <p class="disclaimer">Distâncias aproximadas conforme o book do empreendimento.</p>
+    <div id="estilo-de-vida" class="ev">
+      <h3 class="ev-h">Estilo de vida na região</h3>
+      <div class="ev-tabs" role="group" aria-label="Categorias"><button type="button" class="ev-tab" aria-pressed="true" data-ev="0">Transporte</button><button type="button" class="ev-tab" aria-pressed="false" data-ev="1">Parques</button><button type="button" class="ev-tab" aria-pressed="false" data-ev="2">Culinária</button><button type="button" class="ev-tab" aria-pressed="false" data-ev="3">Cultura</button></div>
+      <div class="ev-pan" data-ev="0"><a class="ev-card" href="https://trilhos.motiva.com.br/linha-5-lilas/estacoes/" target="_blank" rel="noopener"><b>Estação Hospital São Paulo</b><span>Linha 5-Lilás do metrô, com acesso pela Rua Pedro de Toledo.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://www.metro.sp.gov.br/pt_BR/sua-viagem/linhas-estacoes/linha-1-azul/estacao-santa-cruz/" target="_blank" rel="noopener"><b>Estação Santa Cruz</b><span>Integração das linhas 1-Azul e 5-Lilás, junto ao Shopping Metrô Santa Cruz.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://www.metro.sp.gov.br/pt_BR/sua-viagem/linhas-estacoes/linha-1-azul/" target="_blank" rel="noopener"><b>Estação Vila Mariana</b><span>Linha 1-Azul do metrô.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://www.metro.sp.gov.br/pt_BR/sua-viagem/linhas-estacoes/linha-1-azul/estacao-ana-rosa/" target="_blank" rel="noopener"><b>Estação Ana Rosa</b><span>Linha 1-Azul do metrô, na Rua Domingos de Morais.</span><i>Saiba mais ↗</i></a></div><div class="ev-pan" data-ev="1" hidden><a class="ev-card" href="https://www.urbiaparques.com.br/parques/ibirapuera" target="_blank" rel="noopener"><b>Parque Ibirapuera</b><span>Área verde e de cultura na Avenida Pedro Álvares Cabral.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://prefeitura.sp.gov.br/web/esportes/w/parque-das-bicicletas-natureza-e-esporte-em-meio-%C3%A0-cidade" target="_blank" rel="noopener"><b>Parque das Bicicletas</b><span>Espaço municipal de esporte e lazer na Alameda Iraé, em Moema.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://prefeitura.sp.gov.br/web/meio_ambiente/w/parques/regiao_sul/23886" target="_blank" rel="noopener"><b>Parque Casa Modernista</b><span>Parque na Rua Santa Cruz, com a casa projetada por Gregori Warchavchik.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://www.portalvilamariana.com/artigos/a-vila-mariana-que-voce-precisa-conhecer-em-30-lugares.asp" target="_blank" rel="noopener"><b>Parque da Aclimação</b><span>Parque municipal no bairro vizinho, na Rua Muniz de Sousa.</span><i>Saiba mais ↗</i></a></div><div class="ev-pan" data-ev="2" hidden><a class="ev-card" href="https://restaurantefinesse.com.br/" target="_blank" rel="noopener"><b>Restaurante Finesse</b><span>Tradição desde 1954 na Rua Pedro de Toledo, na Vila Clementino.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://diariosgastronomicos.com.br/jabuti-frutos-do-mar-2/" target="_blank" rel="noopener"><b>Jabuti Frutos do Mar</b><span>Boteco tradicional de frutos do mar desde os anos 1960, na Avenida Conselheiro Rodrigues Alves.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://ilsognodianarello.com.br/" target="_blank" rel="noopener"><b>Il Sogno di Anarello</b><span>Cantina italiana fundada pelo restaurateur Giovanni Bruno, na rua que leva o nome da casa.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://pizzariacarlitos.com.br/home/" target="_blank" rel="noopener"><b>Pizzaria Carlitos</b><span>Pizzaria inaugurada em 1983, uma das mais tradicionais do bairro.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://velosobar.com.br/" target="_blank" rel="noopener"><b>Veloso Bar</b><span>Bar conhecido pela coxinha e pelas caipirinhas, na Rua Conceição Veloso.</span><i>Saiba mais ↗</i></a></div><div class="ev-pan" data-ev="3" hidden><a class="ev-card" href="https://www.gov.br/pt-br/servicos/assistir-filmes-nas-salas-da-cinemateca-brasileira" target="_blank" rel="noopener"><b>Cinemateca Brasileira</b><span>Preservação e exibição do cinema brasileiro no Largo Senador Raul Cardoso.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://artsandculture.google.com/story/cQXBT9yPda8iJw" target="_blank" rel="noopener"><b>Museu Lasar Segall</b><span>Museu dedicado à obra do artista, na Rua Berta.</span><i>Saiba mais ↗</i></a><a class="ev-card" href="https://www.sescsp.org.br/unidades/vila-mariana/" target="_blank" rel="noopener"><b>Sesc Vila Mariana</b><span>Programação de cultura, esporte e lazer na Rua Pelotas.</span><i>Saiba mais ↗</i></a></div>
+      <p class="disclaimer">Lugares e informações conforme as fontes indicadas em cada quadro.</p>
+    </div>
     <iframe class="map" loading="lazy" title="Localização do Leaf Loefgren: Rua Loefgren, 2.270, Vila Clementino" src="https://www.google.com/maps?q=Rua+Loefgren,+2270,+S%C3%A3o+Paulo&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="sec-cta"><a class="btn" data-wa="localizacao" data-msg="Olá, Menoita! Quero agendar uma visita para conhecer o Leaf Loefgren."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Falar com o Menoita</a></div>
   </div>
@@ -383,11 +402,12 @@ gtag('js',new Date());gtag('config','AW-17843701748');
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button aria-label="Fechar">×</button><img alt=""><p></p></div>
 <div class="cookie" id="cookie"><p>Usamos cookies do Google Ads para medir o desempenho dos nossos anúncios. Você pode recusar a qualquer momento. Saiba mais na <a href="privacidade.html">política de privacidade</a>.</p><div class="ck-btns"><button class="btn" data-ck="1">Aceitar</button> <button class="btn ghost" data-ck="0">Recusar</button></div></div>
 
-<script src="assets/site.js?v=40"></script>
+<script src="assets/site.js?v=41"></script>
 <script src="assets/animada-enxuta.js?v=2" defer></script>
 <script src="/assets/movimento.js?v=4" defer></script>
 <script src="assets/globo.js?v=28" defer></script>
 <script src="assets/fusao.js?v=29" defer></script>
+<script src="assets/padrao.js?v=2" defer></script>
 <script src="assets/busca.js?v=19" defer></script>
 </body>
 </html>

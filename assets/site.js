@@ -117,7 +117,9 @@ function render(){
   if(O&&O.img){var cap='Planta ilustrada · '+T.nome+' · '+K.area+((K.pf||K.fin)?' · '+(K.pf||K.fin):'')+(K.ops.length>1?' · '+O.rot:'');
     v.innerHTML='<figure class="planta-img" data-full="'+P+O.img+'.webp"><img src="'+P+O.img+'.webp" alt="'+cap+' – '+O.suites+'"><figcaption class="caption">'+cap+'</figcaption><span class="pl-zoom">Ampliar planta</span></figure>';}
   else{v.innerHTML='<div class="sob-consulta"><p><strong>'+K.area+' · '+K.fin+'</strong></p><p>'+SEM_PLANTA+'</p></div>';}
+  if(window.MN_PL&&MN_PL.onrender)MN_PL.onrender();
 }
+window.MN_PL={T:TORRES,P:P,get:function(){return st;},set:function(t,k,o){st={t:t,k:k,o:o};render();}};
 render();
 
 /* MN_PLANTAS: "Ampliar planta" abre todas as plantas do empreendimento, navegando com as setas */

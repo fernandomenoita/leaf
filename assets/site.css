@@ -1,10 +1,3 @@
-@font-face{font-family:"Muller",Gotham,system-ui,sans-serif;src:url("fonts/muller_light.otf") format("opentype");font-weight:300;font-display:swap}
-@font-face{font-family:"Muller",Gotham,system-ui,sans-serif;src:url("fonts/muller_regular.otf") format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:"Muller",Gotham,system-ui,sans-serif;src:url("fonts/muller_medium.otf") format("opentype");font-weight:500;font-display:swap}
-@font-face{font-family:"Muller",Gotham,system-ui,sans-serif;src:url("fonts/muller_bold.otf") format("opentype");font-weight:700;font-display:swap}
-@font-face{font-family:"Gotham";src:url("fonts/gotham-light.otf") format("opentype");font-weight:300;font-display:swap}
-@font-face{font-family:"Gotham";src:url("fonts/gotham-medium.otf") format("opentype");font-weight:500;font-display:swap}
-@font-face{font-family:"Gotham";src:url("fonts/gotham-bold.otf") format("opentype");font-weight:700;font-display:swap}
 
 :root{--black:#000;--ink:#000;--grey:#6c6d70;--line:#dedede;--soft:#f4f4f2;--white:#fff;--max:1280px}
 *{box-sizing:border-box;margin:0;padding:0}
