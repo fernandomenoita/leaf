@@ -113,3 +113,16 @@ body.no-fim .mbar,body:not(.pos-hero) .mbar{opacity:0;transform:translateY(16px)
    depois da capa, os atalhos ficam no topo */
 header.top{position:absolute!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;border:0!important}
 .pj{height:0;overflow:visible}
+/* efeito piano (igual ao portal): só no que é clicável; acende na hora e apaga devagar */
+.btn,.chip,.ev-tab,.pj a,.pl-mosaic button,.link,.lb-nav,.sp-list a,footer a{transition:translate .6s ease,filter .6s ease,box-shadow .6s ease,background-color .6s ease,color .6s ease}
+.ev-card{position:relative;transition:translate .6s ease,box-shadow .6s ease,background-color .6s ease,color .6s ease}
+.ev-card :is(b,span,i){transition:color .6s ease}
+@media(hover:hover){
+ .btn:hover,.chip:hover,.ev-tab:hover,.pl-mosaic button:hover,.lb-nav:hover{translate:0 -3px;transform:none;filter:brightness(1.12);box-shadow:0 10px 22px #0000003d;transition-duration:.08s}
+ .pj a:hover{translate:0 -2px;transform:none;background:#8b8c902e;transition-duration:.08s}
+ .ev-card:hover{translate:0 -4px;transform:none;background:#0c0c0c;color:#fff;box-shadow:0 16px 32px #00000033;transition-duration:.08s}
+ .ev-card:hover :is(b,span,i){color:#fff;transition-duration:.08s}
+ .sp-list a:hover,footer a:hover{background:#8b8c902e;box-shadow:0 0 0 .45rem #8b8c902e;border-radius:999px;translate:0 -2px;transition-duration:.08s}
+}
+:is(.btn,.chip,.ev-tab,.ev-card,.pl-mosaic button):active{translate:0 -2px;transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){:is(.btn,.chip,.ev-tab,.ev-card,.pj a,.pl-mosaic button,.sp-list a,footer a){transition:none!important;translate:none!important}}
