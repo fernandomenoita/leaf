@@ -83,3 +83,21 @@ figure,figure img,img,.proj-fach,.prow figure,.planta-img,.map,iframe.map,video,
 .ev-h{text-transform:none;letter-spacing:0}
 .pj{transition:opacity .25s,visibility .25s}
 .pj.pj-off{opacity:0;visibility:hidden}
+/* 2ª versão */
+/* 1) só a barra de atalhos navega pelas seções (sem links repetidos no cabeçalho) */
+header.top #nav,header.top .menu-btn{display:none!important}
+/* 2) celular: cabeçalho some ao rolar para baixo e volta ao rolar para cima */
+@media(max-width:700px){header.top{transition:transform .3s}header.top.hd-esc{transform:translateY(calc(-100% - 20px))}}
+/* 3) plantas: escolha em pílulas discretas acima do mosaico */
+#plantas .chips{gap:6px;margin:8px 0 14px}
+#plantas .chip{border:1px solid var(--borda);border-radius:999px;padding:8px 14px;font:500 .76rem/1 "Gotham",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#141414;background:#fff;transition:background .2s,transform .2s}
+#plantas .chip:hover{background:var(--campo);transform:translateY(-1px)}
+#plantas .chip[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+#plantas .pl-group .eyebrow{font-size:.7rem}
+#plantas .pl-detail{border:1px solid var(--borda);border-radius:var(--r);padding:22px;background:#fff}
+/* 4) diferenciais em grupos */
+.dif-grupos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.dif-grupos .ficha dl{grid-template-columns:1fr}
+@media(max-width:960px){.dif-grupos{grid-template-columns:1fr}}
+/* 6) títulos dos cards sem caixa alta, como no portal */
+.grid3 h3,.ficha h3{text-transform:none;letter-spacing:0}
