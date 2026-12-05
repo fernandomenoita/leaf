@@ -2,7 +2,7 @@
    plantas em mosaico, ficha em campos e estilo de vida. Não mexe em links de WhatsApp nem na conversão. */
 (function(){
 var hd=document.querySelector('header.top'),pj=document.querySelector('.pj');
-function top(){if(!hd||!pj)return;var r=hd.getBoundingClientRect();pj.style.setProperty('--pj-top',Math.max(8,Math.round(r.bottom+8))+'px');}
+function top(){if(!hd||!pj)return;pj.style.setProperty('--pj-top','8px');}
 top();addEventListener('resize',top);
 /* botão flutuante só depois da primeira tela (lá o botão é o da própria capa) */
 var hero0=document.querySelector('.hero');function ph(){document.body.classList.toggle('pos-hero',!hero0||hero0.getBoundingClientRect().bottom<innerHeight*0.35);top();clearTimeout(ph.t);ph.t=setTimeout(top,360);}addEventListener('scroll',ph,{passive:true});ph();addEventListener('load',top);

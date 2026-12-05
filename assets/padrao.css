@@ -109,6 +109,6 @@ header.top .busca-btn,header.top .wrap>.btn{display:none!important}
 }
 .mbar{transition:opacity .25s,transform .25s}
 body.no-hero .mbar,body:not(.pos-hero) .mbar{opacity:0;transform:translateY(16px);pointer-events:none}
-/* cabeçalho sem tarja: só o logo sobre a capa; depois da capa, sai de cena e os atalhos ficam no topo */
-body:not(.pos-hero) header.top{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important}
-body.pos-hero header.top{transform:translateY(calc(-100% - 20px))!important}
+/* cabeçalho fundido na capa: o logo fica na imagem e rola junto com ela (não acompanha a rolagem);
+   depois da capa, os atalhos ficam no topo */
+header.top{position:absolute!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;border:0!important}
