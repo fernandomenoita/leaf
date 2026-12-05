@@ -101,3 +101,5 @@ header.top #nav,header.top .menu-btn{display:none!important}
 @media(max-width:960px){.dif-grupos{grid-template-columns:1fr}}
 /* 6) títulos dos cards sem caixa alta, como no portal */
 .grid3 h3,.ficha h3{text-transform:none;letter-spacing:0}
+/* busca e "Falar com o Menoita" alinhados à direita do cabeçalho */
+header.top .busca-btn,header.top nav+.busca-btn{margin-left:auto!important}
