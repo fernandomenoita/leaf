@@ -4,8 +4,8 @@
 var hd=document.querySelector('header.top'),pj=document.querySelector('.pj');
 function top(){if(!hd||!pj)return;var r=hd.getBoundingClientRect();pj.style.setProperty('--pj-top',Math.max(8,Math.round(r.bottom+8))+'px');}
 top();addEventListener('resize',top);
-/* celular: esconde o cabeçalho ao rolar para baixo e mostra ao rolar para cima */
-var ly=scrollY;addEventListener('scroll',function(){if(!hd||innerWidth>700)return;var y=scrollY,d=y-ly;if(Math.abs(d)<6)return;hd.classList.toggle('hd-esc',d>0&&y>300);ly=y;setTimeout(top,320);},{passive:true});addEventListener('load',top);
+/* botão flutuante só depois da primeira tela (lá o botão é o da própria capa) */
+var hero0=document.querySelector('.hero');function ph(){document.body.classList.toggle('pos-hero',!hero0||hero0.getBoundingClientRect().bottom<innerHeight*0.35);top();clearTimeout(ph.t);ph.t=setTimeout(top,360);}addEventListener('scroll',ph,{passive:true});ph();addEventListener('load',top);
 /* atalhos: marcam a seção na tela; no celular a barra desliza até a opção ativa */
 if(pj){var links=[].slice.call(pj.querySelectorAll('a[data-s]')),secs=links.map(function(a){return document.getElementById(a.getAttribute('data-s'));});
  var cur=null;function spy(){var y=(pj.getBoundingClientRect().bottom||120)+40,ix=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)ix=i;});

@@ -86,8 +86,6 @@ figure,figure img,img,.proj-fach,.prow figure,.planta-img,.map,iframe.map,video,
 /* 2ª versão */
 /* 1) só a barra de atalhos navega pelas seções (sem links repetidos no cabeçalho) */
 header.top #nav,header.top .menu-btn{display:none!important}
-/* 2) celular: cabeçalho some ao rolar para baixo e volta ao rolar para cima */
-@media(max-width:700px){header.top{transition:transform .3s}header.top.hd-esc{transform:translateY(calc(-100% - 20px))}}
 /* 3) plantas: escolha em pílulas discretas acima do mosaico */
 #plantas .chips{gap:6px;margin:8px 0 14px}
 #plantas .chip{border:1px solid var(--borda);border-radius:999px;padding:8px 14px;font:500 .76rem/1 "Gotham",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#141414;background:#fff;transition:background .2s,transform .2s}
@@ -103,3 +101,11 @@ header.top #nav,header.top .menu-btn{display:none!important}
 .grid3 h3,.ficha h3{text-transform:none;letter-spacing:0}
 /* busca e "Falar com o Menoita" alinhados à direita do cabeçalho */
 header.top .busca-btn,header.top nav+.busca-btn{margin-left:auto!important}
+/* cabeçalho só com o logo; um único "Falar com o Menoita" flutuante, como no portal */
+header.top .busca-btn,header.top .wrap>.btn{display:none!important}
+@media(min-width:961px){
+ .mbar{display:block;position:fixed;left:auto;right:max(80px,calc((100vw - 1400px)/2));bottom:20px;padding:0!important;background:none;border:0;z-index:55;transition:opacity .25s,transform .25s}
+ .mbar .btn{width:auto;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+}
+.mbar{transition:opacity .25s,transform .25s}
+body.no-hero .mbar,body:not(.pos-hero) .mbar{opacity:0;transform:translateY(16px);pointer-events:none}
