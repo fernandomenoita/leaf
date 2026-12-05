@@ -2,10 +2,13 @@
    plantas em mosaico, ficha em campos e estilo de vida. Não mexe em links de WhatsApp nem na conversão. */
 (function(){
 var hd=document.querySelector('header.top'),pj=document.querySelector('.pj');
+/* logo sempre dentro da imagem da capa, nunca cortado na borda */
+function poeLogo(){var hv=document.querySelector('.hero');if(hd&&hv){hd.style.setProperty('top',(hv.getBoundingClientRect().top+scrollY+14)+'px','important');}}
+poeLogo();addEventListener('resize',poeLogo);addEventListener('load',poeLogo);
 function top(){if(!hd||!pj)return;pj.style.setProperty('--pj-top','8px');}
 top();addEventListener('resize',top);
-/* botão flutuante só depois da primeira tela (lá o botão é o da própria capa) */
-var hero0=document.querySelector('.hero');function ph(){document.body.classList.toggle('pos-hero',!hero0||hero0.getBoundingClientRect().bottom<innerHeight*0.35);top();clearTimeout(ph.t);ph.t=setTimeout(top,360);}addEventListener('scroll',ph,{passive:true});ph();addEventListener('load',top);
+/* botão flutuante só entre a capa e a chamada final (nelas o botão é o da própria seção; nunca cobre os logos do rodapé) */
+var hero0=document.querySelector('.hero');function ph(){document.body.classList.toggle('pos-hero',!hero0||hero0.getBoundingClientRect().bottom<innerHeight*0.35);var cf=document.querySelector('.cta-final');document.body.classList.toggle('no-fim',!!cf&&cf.getBoundingClientRect().top<innerHeight-90);top();clearTimeout(ph.t);ph.t=setTimeout(top,360);}addEventListener('scroll',ph,{passive:true});ph();addEventListener('load',top);
 /* atalhos: marcam a seção na tela; no celular a barra desliza até a opção ativa */
 if(pj){var links=[].slice.call(pj.querySelectorAll('a[data-s]')),secs=links.map(function(a){return document.getElementById(a.getAttribute('data-s'));});
  var cur=null;function spy(){var y=(pj.getBoundingClientRect().bottom||120)+40,ix=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)ix=i;});
