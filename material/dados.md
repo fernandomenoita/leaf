@@ -16,3 +16,5 @@
 - Bairro: tabela diz Vila Clementino; ficha dizia Vila Mariana. Definir qual usar (e se entra no mapa como Vila Mariana ou Vila Clementino).
 - Pavimentos: 16 (p.2) x andares até o 23º na tabela de preços. Conferir no book.
 - Metragens: plantas dizem 123 e 164 m²; ficha diz 125 e 165 m². Vale o book (regra 26), a conferir.
+
+- Entrega prevista: março/2026 (ficha técnica do portal e card "03/2026"; confirmado pelo Fernando em 04/12/2026). Tarja: "Prevista para março/2026" + "Pronto para morar" (regra 48).

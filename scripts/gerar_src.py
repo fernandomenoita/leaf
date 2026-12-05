@@ -37,7 +37,7 @@ s=s[:i]+'''<div class="highlights">
       <div><b>125 e 165 m²</b><span><i>Até 3 suítes · 2 vagas</i><i>Coberturas duplex de 217 e 222 m²</i></span></div>
       <div><b>4 por andar</b><span><i>Torre única</i><i>64 apartamentos</i></span></div>
       <div><b>Vila Clementino</b><span><i>Rua Loefgren, 2.270</i><i>A 350 m do metrô</i></span></div>
-      <div><b>Entrega</b><span><i>Pronto para morar</i></span></div>
+      <div><b>Entrega</b><span><i>Prevista para março/2026</i><i>Pronto para morar</i></span></div>
     </div>
   </div>
 </section>'''+s[j:]
