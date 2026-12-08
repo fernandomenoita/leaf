@@ -32,7 +32,7 @@ if(cg){var h='';M.T.forEach(function(T){T.tipos.forEach(function(K){var conf=[];
  cg.innerHTML=h;}
 /* plantas em mosaico: a escolhida grande e as próximas ao lado; tocar troca; a grande amplia (mesmos endereços /plantas-N) */
 var v=document.getElementById('p-visual');if(!v)return;
-var all=[];M.T.forEach(function(T,ti){T.tipos.forEach(function(K,ki){K.ops.forEach(function(O,oi){all.push({t:ti,k:ki,o:oi,img:M.P+O.img+'.webp',cap:K.area+' · '+(K.pf||K.fin)+(K.ops.length>1?' · '+O.rot:'')});});});});
+var all=[];M.T.forEach(function(T,ti){T.tipos.forEach(function(K,ki){K.ops.forEach(function(O,oi){all.push({t:ti,k:ki,o:oi,img:M.P+(/\.(jpg|jpeg|png|webp)$/.test(O.img)?O.img.replace(/\.(jpg|jpeg|png)$/,'.webp'):O.img+'.webp'),cap:K.area+' · '+(K.pf||K.fin)+(K.ops.length>1?' · '+O.rot:'')});});});});
 if(all.length<2)return;
 var box=document.createElement('div');box.className='pl-mosaic';box.setAttribute('aria-label','Plantas');
 var bt=document.createElement('p');bt.className='pl-all';bt.innerHTML='<button type="button" class="link">Ver todas as plantas ('+all.length+')</button>';
