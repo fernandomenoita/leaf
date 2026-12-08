@@ -131,5 +131,3 @@ header.top{position:absolute!important;background:transparent!important;box-shad
 @media(min-width:961px){body:not(.pos-hero) .mbar{opacity:0;transform:translateY(16px);pointer-events:none}}
 /* logotipos nunca arredondados (o arredondamento cortava a ponta do M) */
 header.top .logo img,.logo img,footer img,footer .logos img,[class^="lg-"],[class*=" lg-"],.cta-final img{border-radius:0!important}
-/* celular: sombra mais firme atrás do título, para ler com qualquer cena do vídeo (título continua sem Bold) */
-@media(max-width:900px){.hero-video .hv-shade{background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,.78) 62%,rgba(0,0,0,.9) 100%)!important}.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.45)}}
