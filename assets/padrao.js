@@ -3,7 +3,7 @@
 (function(){
 var hd=document.querySelector('header.top'),pj=document.querySelector('.pj');
 /* logo sempre dentro da imagem da capa, nunca cortado na borda */
-function poeLogo(){var hv=document.querySelector('.hero');if(hd&&hv){hd.style.setProperty('top',(hv.getBoundingClientRect().top+scrollY+14)+'px','important');}}
+function poeLogo(){var hv=document.querySelector('.hero');if(hd&&hv){hd.style.setProperty('top',(hv.getBoundingClientRect().top+scrollY)+'px','important');}}
 poeLogo();addEventListener('resize',poeLogo);addEventListener('load',poeLogo);
 function top(){if(!hd||!pj)return;pj.style.setProperty('--pj-top','8px');}
 top();addEventListener('resize',top);

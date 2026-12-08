@@ -108,7 +108,7 @@ header.top .busca-btn,header.top .wrap>.btn{display:none!important}
  .mbar .btn{width:auto;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 }
 .mbar{transition:opacity .25s,transform .25s}
-body.no-fim .mbar,body:not(.pos-hero) .mbar{opacity:0;transform:translateY(16px);pointer-events:none}
+body.no-fim .mbar{opacity:0;transform:translateY(16px);pointer-events:none}
 /* cabeçalho fundido na capa: o logo fica na imagem e rola junto com ela (não acompanha a rolagem);
    depois da capa, os atalhos ficam no topo */
 header.top{position:absolute!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;border:0!important}
@@ -126,3 +126,6 @@ header.top{position:absolute!important;background:transparent!important;box-shad
 }
 :is(.btn,.chip,.ev-tab,.ev-card,.pl-mosaic button):active{translate:0 -2px;transition-duration:.08s}
 @media(prefers-reduced-motion:reduce){:is(.btn,.chip,.ev-tab,.ev-card,.pj a,.pl-mosaic button,.sp-list a,footer a){transition:none!important;translate:none!important}}
+
+/* computador: na capa vale o botão da própria capa; o flutuante entra depois. No celular a barra fica desde a capa (lá a capa não tem botão) */
+@media(min-width:961px){body:not(.pos-hero) .mbar{opacity:0;transform:translateY(16px);pointer-events:none}}
