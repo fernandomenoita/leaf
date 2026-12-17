@@ -9,6 +9,7 @@ var EMP=[
  ['Epic Jardim Europa Design by Pininfarina','Pinheiros','Rua Joaquim Antunes, 377','https://epic.fernandomenoita.com'],
  ['Capri Lifestyle by Dolce&amp;Gabbana Casa','Pinheiros','Rua Joaquim Antunes, 378','https://capri.fernandomenoita.com'],
  ['Lis Moema','Moema','Av. Ibirapuera, 3068','https://lismoema.fernandomenoita.com'],
+ ['Lis Moema Studios','Moema','Torre 3 · Avenida Cotovia · studios de 27,5 a 42 m²','https://lismoemastudios.fernandomenoita.com'],
  ['La Galerie','Moema','Rua Gaivota, 530','https://lagalerie.fernandomenoita.com'],
  ['Saffire by Elie Saab','Moema','Av. Indianópolis, 394','https://saffire.fernandomenoita.com'],
  ['The Palace · Oasis e Royal','Vila Mariana','Rua Dona Avelina, 294 · Rua Bartolomeu de Gusmão, 521','https://thepalace.fernandomenoita.com'],
